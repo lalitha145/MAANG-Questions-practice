@@ -14,12 +14,12 @@ class Solution {
         int seven_day=0;
         int thirty_day=0;
         int current_day=days[i];
-        if(current_day>daysCovered){
+      
              one_day=costs[0]+helper(days,i+1,costs,current_day+0,dp);
              seven_day=costs[1]+helper(days,i+1,costs,current_day+6,dp);
              thirty_day=costs[2]+helper(days,i+1,costs,current_day+29,dp);
-            return Math.min(one_day,Math.min(seven_day,thirty_day));
-        }
+           //  return Math.min(one_day,Math.min(seven_day,thirty_day));
+        
         return dp[i][daysCovered]=Math.min(one_day,Math.min(seven_day,thirty_day));
     }
 }
