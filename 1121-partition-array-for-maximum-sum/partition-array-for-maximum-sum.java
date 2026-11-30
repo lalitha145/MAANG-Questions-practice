@@ -1,6 +1,7 @@
 class Solution {
     public int maxSumAfterPartitioning(int[] nums, int k) {
         int dp[]=new int[nums.length];
+        if(nums.length==1 && k==1) return nums[0];
         
     //     // for(int i=arr.length-1;i>=0;i--){
     //     //     int max=0;
