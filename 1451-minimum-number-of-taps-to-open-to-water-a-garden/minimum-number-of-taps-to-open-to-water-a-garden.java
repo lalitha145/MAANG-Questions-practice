@@ -10,7 +10,7 @@ class Solution {
             range[i][1] = i + ranges[i];
         }
 
-        // Sort by starting position
+      
         Arrays.sort(range, (a, b) -> Integer.compare(a[0], b[0]));
 
         int cnt = 0;
@@ -18,22 +18,16 @@ class Solution {
         int i = 0;
 
         while (currentEnd < n) {
-
-            int maxEnd = currentEnd;
-
-            // Find the farthest reachable endpoint
-            while (i < range.length && range[i][0] <= currentEnd) {
-                maxEnd = Math.max(maxEnd, range[i][1]);
+            int maxEnd=currentEnd;
+            while(i<=n && range[i][0]<=currentEnd){
+                maxEnd=Math.max(maxEnd,range[i][1]);
                 i++;
             }
-
-            // Cannot extend coverage
-            if (maxEnd == currentEnd) {
-                return -1;
-            }
-
-            currentEnd = maxEnd;
+            if(maxEnd==currentEnd) return -1;
             cnt++;
+            currentEnd=maxEnd;
+
+           
         }
 
         return cnt;
