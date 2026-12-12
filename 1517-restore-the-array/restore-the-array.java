@@ -14,7 +14,7 @@ class Solution {
          for(int j=i;j<s.length() && Long.parseLong(s.substring(i,j+1))<=k;j++){
 
             String temp=s.substring(i,j+1);
-            if(Long.parseLong(temp)<=k && Long.parseLong(temp)>0){
+            if(Long.parseLong(temp)>0){
                 ans=(ans+helper(s,k,j+1,dp,mod))%mod;
             
             } 
