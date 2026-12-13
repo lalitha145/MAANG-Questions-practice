@@ -31,7 +31,7 @@ class Solution {
                 continue;
             }
 
-            String current = (j + 1) + result;
+            String current = result+(j+1);
 
             if (max.equals("#") ||
                 current.length() > max.length() ||
