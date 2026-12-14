@@ -1,24 +1,19 @@
 class Solution {
     public int change(int amount, int[] coins) {
-
         int dp[][]=new int[coins.length][amount+1];
-        for(int i=0;i<coins.length;i++){
-            dp[i][0]=1;
-        }
-        for(int i=0;i<=amount;i++){
-            if(i%coins[0]==0) dp[0][i]=1;
-        }
-        for(int i=1;i<coins.length;i++){
-            for(int j=0;j<=amount;j++){
-                int ch1=0;
-                if(j-coins[i]>=0){
-                 ch1=dp[i][j-coins[i]];
-                }
-                int ch2=dp[i-1][j];
-                dp[i][j]=ch1+ch2;
+        for(int d[]:dp) Arrays.fill(d,-1);
+        return helper(amount, coins,0,dp);
+    }
+    int helper(int amount, int coins[], int i,int dp[][]){
+        if(i>=coins.length || amount<0) return 0;
+        if(amount==0) return 1;
+        if(dp[i][amount]!=-1) return dp[i][amount];
+        int ans=0;
+        for(int j=i;j<coins.length;j++){
+            if(amount-coins[j]>=0){
+                ans+=helper(amount-coins[j],coins,j,dp);
             }
         }
-        return dp[coins.length-1][amount];
-
+        return dp[i][amount]=ans;
     }
 }
