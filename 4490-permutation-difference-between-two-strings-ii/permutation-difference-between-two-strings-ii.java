@@ -1,19 +1,16 @@
 class Solution {
     public long findPermutationDifference(String s, String t) {
         long ans=0;
-        HashMap<Character,List<Integer>> map1=new HashMap<>();
-        HashMap<Character,List<Integer>> map2=new HashMap<>();
+        HashMap<Character,Queue<Integer>> map1=new HashMap<>();
+     //   HashMap<Character,Queue<Integer>> map2=new HashMap<>();
         for(int i=0;i<s.length();i++){
-            map1.computeIfAbsent(s.charAt(i),k->new ArrayList<>()).add(i);
-            map2.computeIfAbsent(t.charAt(i),k->new ArrayList<>()).add(i);
+            map1.computeIfAbsent(s.charAt(i),k->new LinkedList<>()).add(i);
+           // map2.computeIfAbsent(t.charAt(i),k->new LinkedList<>()).add(i);
         }
-        for(char key:map1.keySet()){
-            List<Integer> l1=map1.get(key);
-            List<Integer> l2=map2.get(key);
-            for(int i=0;i<l1.size();i++){
-                ans+=(Math.abs(l1.get(i)-l2.get(i)));
-            }
-        }
+        //System.out.println(map1);
+       for(int i=0;i<t.length();i++){
+          ans+=Math.abs(i-map1.get(t.charAt(i)).poll());
+       }
         return ans;
     }
 }
